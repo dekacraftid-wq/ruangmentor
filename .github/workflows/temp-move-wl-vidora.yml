@@ -1,0 +1,24 @@
+name: temp-move-wl-vidora
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/temp-move-wl-vidora.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move wl-vidora upload into place
+        run: |
+          mkdir -p wl-vidora
+          git mv -f wl-vidora-upload.html wl-vidora/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update wl-vidora to Webinar GRATIS page"
+          git push
