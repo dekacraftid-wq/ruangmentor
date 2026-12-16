@@ -1,0 +1,20 @@
+name: Deploy Style Editing layout fix
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-style-editing-layout.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move file
+        run: |
+          mkdir -p style-editing && git mv -f style-editing-upload.html style-editing/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy Style Editing LP layout fix"
+          git push
