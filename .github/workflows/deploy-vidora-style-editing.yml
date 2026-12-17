@@ -1,0 +1,22 @@
+name: Deploy vidora and style-editing
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-vidora-style-editing.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move landing pages into place
+        run: |
+          mkdir -p vidora style-editing && git mv -f vidora-upload.html vidora/index.html && git mv -f style-editing-upload.html style-editing/index.html
+          git rm -f .github/workflows/deploy-vidora-style-editing.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy vidora/index.html and style-editing/index.html"
+          git push
