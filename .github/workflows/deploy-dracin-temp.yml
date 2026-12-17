@@ -1,0 +1,22 @@
+name: Deploy dracin (sementara)
+on:
+  push:
+    branches: [main]
+    paths: ['dracin-upload.html']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pindahkan dracin-upload.html ke dracin/index.html dan hapus workflow ini
+        run: |
+          mkdir -p dracin
+          mv dracin-upload.html dracin/index.html
+          rm .github/workflows/deploy-dracin-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- dracin/index.html dracin-upload.html .github/workflows/deploy-dracin-temp.yml
+          git commit -m "Deploy dracin-upload.html jadi dracin/index.html"
+          git push
