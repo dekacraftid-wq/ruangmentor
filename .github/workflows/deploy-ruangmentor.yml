@@ -1,0 +1,21 @@
+name: deploy-ruangmentor
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-ruangmentor.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy index.html dan hapus workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f ruangmentor-upload.html index.html
+          git rm -f .github/workflows/deploy-ruangmentor.yml
+          git commit -m "Deploy ruangmentor-upload.html jadi index.html"
+          git push
