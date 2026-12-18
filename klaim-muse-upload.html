@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Klaim Akun Muse Gratis — Bonus Vidora | Ruang Mentor</title>
+<meta name="description" content="Form klaim akun Muse gratis untuk peserta Vidora Ruang Mentor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFF7EC; --surface:#FFFFFF; --ink:#16233F; --ink-soft:#46536E;
+    --line:#F0DFC8; --orange:#F4630A; --orange-deep:#D95304; --orange-soft:#FFE7D1;
+    --navy:#16233F; --green:#1E9E6A; --green-deep:#178557;
+    --shadow:0 18px 40px -18px rgba(22,35,63,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E1526; --surface:#182540; --ink:#F4EFE6; --ink-soft:#B9C3D9;
+      --line:#2A3B61; --orange:#FF7A29; --orange-deep:#FF8A47; --orange-soft:#3A2417;
+      --shadow:0 18px 40px -18px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+    min-height:100svh; display:flex; flex-direction:column;
+  }
+  .wrap{width:100%; max-width:560px; margin:0 auto; padding:28px 20px 40px; flex:1}
+  .badge{
+    display:inline-block; background:var(--orange-soft); color:var(--orange-deep);
+    font-weight:800; font-size:.8rem; letter-spacing:.04em; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  }
+  h1{font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.2; margin:0 0 10px; font-weight:800}
+  h1 .accent{color:var(--orange)}
+  .lead{color:var(--ink-soft); margin:0 0 24px; font-size:1.02rem}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow); padding:24px 22px;
+  }
+  label{display:block; font-weight:700; margin:0 0 6px; font-size:.95rem}
+  .hint{font-weight:500; color:var(--ink-soft); font-size:.85rem; margin:-2px 0 8px}
+  input{
+    width:100%; font:inherit; color:var(--ink); background:transparent;
+    border:1.5px solid var(--line); border-radius:12px; padding:13px 14px; margin-bottom:18px;
+    outline:none; transition:border-color .15s;
+  }
+  input:focus{border-color:var(--orange)}
+  input.invalid{border-color:#D93A3A}
+  .error{display:none; color:#D93A3A; font-size:.88rem; font-weight:600; margin:-10px 0 14px}
+  .error.show{display:block}
+  button{
+    width:100%; font:inherit; font-weight:800; font-size:1.05rem; cursor:pointer;
+    background:var(--green); color:#fff; border:0; border-radius:999px;
+    padding:15px 20px; display:flex; align-items:center; justify-content:center; gap:10px;
+    transition:background .15s, transform .1s;
+  }
+  button:hover{background:var(--green-deep)}
+  button:active{transform:scale(.99)}
+  button svg{width:22px; height:22px; fill:#fff; flex:none}
+  .note{color:var(--ink-soft); font-size:.9rem; text-align:center; margin:16px 0 0}
+  footer{text-align:center; color:var(--ink-soft); font-size:.85rem; padding:0 20px 28px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">Bonus Peserta Vidora</span>
+  <h1>Klaim Akun <span class="accent">Muse Gratis</span> Kamu</h1>
+  <p class="lead">Isi data di bawah ini, nanti langsung lanjut ke WhatsApp. Pesan klaimnya sudah terisi otomatis, kamu tinggal kirim. Akun Muse-nya nanti dikirim balik ke nomor WA kamu.</p>
+
+  <form class="card" id="klaimForm" novalidate>
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama sesuai pendaftaran" required />
+
+    <label for="wa">Nomor WhatsApp</label>
+    <p class="hint">Nomor aktif yang bisa menerima akun Muse-nya.</p>
+    <input id="wa" name="wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" required />
+
+    <label for="email">Email buat daftar Vidora</label>
+    <p class="hint">Email yang kemarin dipakai daftar, buat ngecek data pembelian kamu.</p>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="email@kamu.com" required />
+
+    <p class="error" id="errorMsg">Datanya belum lengkap. Cek lagi nama, nomor WA, dan emailnya ya.</p>
+
+    <button type="submit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+      Klaim via WhatsApp
+    </button>
+    <p class="note">Habis klik tombolnya, WhatsApp kebuka dengan pesan yang sudah terisi. Tinggal kirim, beres.</p>
+  </form>
+</main>
+<footer>Ruang Mentor</footer>
+
+<script>
+  var TUJUAN_WA = "6288223705907";
+  document.getElementById("klaimForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nama = document.getElementById("nama");
+    var wa = document.getElementById("wa");
+    var email = document.getElementById("email");
+    var error = document.getElementById("errorMsg");
+
+    var waDigits = wa.value.replace(/\D/g, "");
+    var valid = true;
+    [nama, wa, email].forEach(function (f) { f.classList.remove("invalid"); });
+    if (!nama.value.trim()) { nama.classList.add("invalid"); valid = false; }
+    if (waDigits.length < 9) { wa.classList.add("invalid"); valid = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.classList.add("invalid"); valid = false; }
+    error.classList.toggle("show", !valid);
+    if (!valid) return;
+
+    var pesan = [
+      "Halo kak, saya mau klaim akun Muse gratis bonus Vidora.",
+      "",
+      "Nama: " + nama.value.trim(),
+      "Nomor WA: " + wa.value.trim(),
+      "Email daftar Vidora: " + email.value.trim()
+    ].join("\n");
+
+    window.open("https://wa.me/" + TUJUAN_WA + "?text=" + encodeURIComponent(pesan), "_blank");
+  });
+</script>
+</body>
+</html>
