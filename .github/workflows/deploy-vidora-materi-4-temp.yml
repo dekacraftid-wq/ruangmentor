@@ -1,0 +1,19 @@
+name: deploy-vidora-materi-4-temp
+on:
+  push:
+    paths: [vidora-upload.html]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          mkdir -p vidora
+          git mv -f vidora-upload.html vidora/index.html
+          git commit -m "Deploy Vidora materi 4 ke vidora/index.html"
+          git push
