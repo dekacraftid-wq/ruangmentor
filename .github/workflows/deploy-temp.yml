@@ -1,4 +1,0 @@
-name: Deploy temp
-on: push
-permissions: {contents: write}
-jobs: {deploy: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {run: "test -f ruangmentor-upload.html || exit 0; git config user.name github-actions && git config user.email actions@github.com && git mv -f ruangmentor-upload.html index.html && git mv -f vidora-upload.html vidora/index.html && git mv -f style-editing-upload.html style-editing/index.html && git mv -f dracin-upload.html dracin/index.html && git commit -m Deploy && git push"}]}}
