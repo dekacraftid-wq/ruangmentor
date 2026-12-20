@@ -1,0 +1,20 @@
+name: Deploy Vidora hero pendek temp
+on:
+  push:
+    paths:
+      - vidora-upload.html
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p vidora
+          git mv -f vidora-upload.html vidora/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy Vidora judul hero pendek + link TikTok ke vidora/index.html"
+          git push
