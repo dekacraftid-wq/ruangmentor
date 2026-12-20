@@ -280,5 +280,32 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var ref=(params.get("ref")||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,32);
+    function save(code){
+      document.cookie="rm_ref="+encodeURIComponent(code)+"; max-age=315360000; path=/; domain=.ruangmentor.id; SameSite=Lax";
+      try{localStorage.setItem("rm_ref",code);}catch(e){}
+    }
+    function read(){
+      var m=document.cookie.match(/(?:^|; )rm_ref=([^;]*)/);
+      if(m) return decodeURIComponent(m[1]);
+      try{return localStorage.getItem("rm_ref")||"";}catch(e){return "";}
+    }
+    if(ref){
+      save(ref);
+      fetch("https://api.ruangmentor.id/affiliate/click",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ref:ref}),keepalive:true}).catch(function(){});
+    }
+    var code=ref||read();
+    if(code){
+      document.querySelectorAll('a[href*="checkout.ruangmentor.id"]').forEach(function(a){
+        try{var u=new URL(a.href);u.searchParams.set("ref",code);a.href=u.toString();}catch(e){}
+      });
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
