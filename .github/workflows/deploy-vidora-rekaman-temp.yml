@@ -1,0 +1,18 @@
+name: Deploy Vidora rekaman temp
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p vidora
+          mv vidora-upload.html vidora/index.html
+          mv ruangmentor-upload.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- vidora/index.html index.html vidora-upload.html ruangmentor-upload.html
+          git commit -m "Deploy Vidora paket rekaman dan web utama"
+          git push
