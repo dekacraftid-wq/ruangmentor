@@ -1,0 +1,19 @@
+name: Deploy termuse temp
+on:
+  push:
+    paths:
+      - 'termuse-upload.html'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p termuse
+          git mv -f termuse-upload.html termuse/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy termuse/index.html"
+          git push
