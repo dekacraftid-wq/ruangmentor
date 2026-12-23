@@ -1,0 +1,17 @@
+name: Deploy ruangmentor index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move upload to index and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f ruangmentor-upload.html index.html
+          git rm .github/workflows/deploy-ruangmentor.yml
+          git commit -m "Deploy ruangmentor-upload.html as index.html"
+          git push
