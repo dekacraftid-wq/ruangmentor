@@ -1,0 +1,17 @@
+name: Deploy Vidora LP
+on: push
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pindah file upload ke vidora/index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f vidora-upload.html vidora/index.html
+          git rm -f .github/workflows/deploy-vidora.yml
+          git commit -m "Deploy Vidora LP ke vidora/index.html"
+          git push
