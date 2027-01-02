@@ -1,0 +1,22 @@
+name: Deploy klaim-muse form
+on:
+  push:
+    paths:
+      - 'klaim-muse-upload.html'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move upload into place
+        run: |
+          mkdir -p klaim-muse
+          mv klaim-muse-upload.html klaim-muse/index.html
+          rm .github/workflows/deploy-klaim-muse.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy klaim-muse form"
+          git push
